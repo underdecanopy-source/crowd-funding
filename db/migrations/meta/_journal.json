@@ -1,0 +1,1 @@
+{"version":"8","dialect":"postgresql","entries":[{"idx":0,"version":"8","when":1720312340000,"tag":"20260806231953_create_campaigns_and_pledges","breakpoints":true},{"idx":1,"version":"8","when":1720312420000,"tag":"20260807085338_add_campaign_deadline_and_featured","breakpoints":true}]}
