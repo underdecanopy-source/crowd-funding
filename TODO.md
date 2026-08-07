@@ -1,50 +1,18 @@
-# Crowdfund Platform Migration Plan — Progress Tracker
+# Fix Build Failure — Path Alias Resolution
 
-> Migration from TanStack Start on Netlify → Next.js 15 App Router on Vercel with Neon Postgres.
+## Problem
+The `@/` alias in `tsconfig.json` only mapped to `./src/*`, but the project uses root-level
+`app/` and `db/` directories. The following imports failed to resolve on Vercel build:
+- `@/app/globals.css` (real file at `./app/globals.css`)
+- `@/db` and `@/db/schema` (real files at `./db/`)
 
-## 1. Framework & Config
-- [x] Replace TanStack Start / Vite with Next.js 15 App Router
-- [x] Add `next.config.ts`, `postcss.config.mjs`, updated `tsconfig.json`
-- [x] Remove `netlify.toml`, `vite.config.ts`, `pnpm-lock.yaml`
-- [x] Remove `@netlify/*` dependencies from `package.json`
+## Steps
+- [x] Analyze codebase and identify root cause
+- [x] Update `tsconfig.json` `paths` to add `@/app/*` and `@/db/*` mappings
+- [x] Verify path aliases resolve with `npx tsc --noEmit` (no errors — all `@/` imports resolve)
 
-## 2. Database — Neon Postgres
-- [x] Swap Drizzle adapter from `drizzle-orm/netlify-db` → `drizzle-orm/neon-http` + `@neondatabase/serverless`
-- [x] Update `db/index.ts` to use Neon connection string from `DATABASE_URL`
-- [x] Update `drizzle.config.ts` to output to `db/migrations`
-- [x] Move migrations from `netlify/database/migrations` → `db/migrations`
-- [x] Keep `db/schema.ts` unchanged (schema is identical)
-- [x] Update `.env.example` with Neon `DATABASE_URL`
-
-## 3. Server Layer
-- [x] Create `src/server/campaigns.ts` (server-only DB queries)
-- [x] Create `src/actions/campaigns.ts` ("use server" Server Actions with Zod)
-- [x] Delete old `campaigns.server.ts` and `campaigns.functions.ts`
-
-## 4. Routing & Pages
-- [x] `src/routes/__root.tsx` → `app/layout.tsx`
-- [x] `src/routes/index.tsx` → `app/page.tsx`
-- [x] `src/routes/campaigns/new.tsx` → `app/campaigns/new/page.tsx`
-- [x] `src/routes/campaigns/$campaignId.tsx` → `app/campaigns/[campaignId]/page.tsx`
-- [x] Add `loading.tsx`, `error.tsx`, `not-found.tsx`
-- [x] Delete old `src/routes/`, `src/router.tsx`, `src/routeTree.gen.ts`
-
-## 5. Components
-- [x] Update Header, Footer, StatusBadge, CampaignCard to use `next/link`
-- [x] Add client components: CampaignFilters, PledgeForm, NewCampaignForm
-- [x] Fix `@/src/...` import paths → `@/...`
-
-## 6. Docs & Cleanup
-- [x] Rewrite `README.md` (Next.js/Vercel/Neon, data migration instructions)
-- [x] Rewrite `AGENTS.md` (new architecture)
-- [x] Rewrite `TODO.md`
-- [x] Delete `netlify/` folder and remove all Netlify references
-
-## 7. Verification
-- [ ] Run `npm install`
-- [ ] Run `npm run build` to verify no TypeScript / build errors
-- [ ] Set `DATABASE_URL` in Vercel dashboard and deploy
-
-## 8. Cleanup
-- [x] Remove leftover `.netlify/` directory
-- [x] Remove leftover `.tanstack/` directory
+## Note
+A full `next build` also requires the `DATABASE_URL` environment variable to be set
+(`db/index.ts` throws at module load when it is empty). This is a deployment/runtime config
+concern, separate from the path-alias fix above. On Vercel it is set via project env vars;
+locally it belongs in `.env` (see `.env.example`).
