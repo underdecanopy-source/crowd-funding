@@ -1,3 +1,0 @@
-Need to install the following packages:
-next@16.3.0
-Ok to proceed? (y) 

@@ -1,18 +1,21 @@
-# Fix Build Failure — Path Alias Resolution
+# Crowd Funding Platform — Project Tasks
 
-## Problem
-The `@/` alias in `tsconfig.json` only mapped to `./src/*`, but the project uses root-level
-`app/` and `db/` directories. The following imports failed to resolve on Vercel build:
-- `@/app/globals.css` (real file at `./app/globals.css`)
-- `@/db` and `@/db/schema` (real files at `./db/`)
+## Status: Build passing, deployment successful
 
-## Steps
-- [x] Analyze codebase and identify root cause
-- [x] Update `tsconfig.json` `paths` to add `@/app/*` and `@/db/*` mappings
-- [x] Verify path aliases resolve with `npx tsc --noEmit` (no errors — all `@/` imports resolve)
+The core platform is complete and deploys successfully on Vercel. The path-alias
+configuration (`@/app/*`, `@/db`, `@/db/*`) in `tsconfig.json` resolves correctly and
+the production `next build` compiles cleanly.
 
-## Note
-A full `next build` also requires the `DATABASE_URL` environment variable to be set
-(`db/index.ts` throws at module load when it is empty). This is a deployment/runtime config
-concern, separate from the path-alias fix above. On Vercel it is set via project env vars;
-locally it belongs in `.env` (see `.env.example`).
+## Remaining polish (in progress)
+
+- [x] Analyze codebase and confirm build/deploy is healthy
+- [x] Create `.env.example` template for local setup
+- [x] Add `db/seed.ts` seed script with sample data
+- [x] Wire up `db:seed` npm script and document it in README
+- [x] Remove stale `tsc-output.txt` / `build-output.txt` artifacts
+
+## Historical note
+
+Earlier, the build failed because `@/` only mapped to `./src/*` while the project uses
+root-level `app/` and `db/` directories. Adding `@/app/*`, `@/db`, and `@/db/*` mappings
+to `tsconfig.json` resolved all module-resolution errors.

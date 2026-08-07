@@ -37,7 +37,8 @@ and Neon Postgres.
 │       └── [campaignId]/page.tsx  # Campaign detail + pledge page
 ├── db
 │   ├── schema.ts                  # Drizzle schema: campaigns, pledges
-│   └── index.ts                   # Drizzle client (Neon adapter)
+│   ├── index.ts                   # Drizzle client (Neon adapter)
+│   └── seed.ts                    # Sample data seeder (npm run db:seed)
 ├── src
 │   ├── actions/campaigns.ts       # Server Actions with Zod validation
 │   ├── components                 # Header, Footer, forms, cards, states
@@ -65,14 +66,26 @@ npm install
 
 2. Create a free Neon database at <https://neon.tech>, then copy the pooled connection string.
 
-3. Configure the connection string:
+3. Configure the connection string. A template is provided in `.env.example`:
 
 ```bash
 cp .env.example .env
 # edit .env and set DATABASE_URL to your Neon connection string
 ```
 
-4. Run the dev server:
+4. Apply the database migrations:
+
+```bash
+npm run db:migrate
+```
+
+5. (Optional) Seed the database with sample campaigns and pledges:
+
+```bash
+npm run db:seed
+```
+
+6. Run the dev server:
 
 ```bash
 npm run dev
