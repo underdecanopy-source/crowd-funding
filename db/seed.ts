@@ -8,9 +8,8 @@ import { campaigns, pledges } from './schema'
  * Run with: npm run db:seed
  *
  * NOTE: This relies on `dotenv` to load DATABASE_URL from `.env`. The project
- * does not currently depend on `dotenv`, so this script is kept standalone and
- * may be run via Node with the dependency installed, or adapted to use the
- * framework's own env loading. See package.json.
+ * depends on `dotenv` (see package.json), so this runs via `npm run db:seed`
+ * which loads the connection string set in your local `.env`.
  */
 
 const now = new Date()

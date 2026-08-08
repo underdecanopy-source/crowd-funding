@@ -2,17 +2,21 @@
 
 ## Status: Build passing, deployment successful
 
-The core platform is complete and deploys successfully on Vercel. The path-alias
-configuration (`@/app/*`, `@/db`, `@/db/*`) in `tsconfig.json` resolves correctly and
-the production `next build` compiles cleanly.
-
-## Remaining polish (in progress)
+## Review fixes (in progress)
 
 - [x] Analyze codebase and confirm build/deploy is healthy
 - [x] Create `.env.example` template for local setup
 - [x] Add `db/seed.ts` seed script with sample data
 - [x] Wire up `db:seed` npm script and document it in README
 - [x] Remove stale `tsc-output.txt` / `build-output.txt` artifacts
+
+## Code review fixes
+
+- [x] Fix stale `dotenv` dependency comment in `db/seed.ts`
+- [x] Create `.env` locally with the provided Neon DATABASE_URL
+- [x] Create `.env.example` placeholder template
+- [x] Scope `not-found.tsx` to the campaign route; make root 404 generic
+- [x] Verify ErrorBoundary redundancy vs `app/error.tsx` (kept — it covers Header/Footer, which `app/error.tsx` does not)
 
 ## Historical note
 
